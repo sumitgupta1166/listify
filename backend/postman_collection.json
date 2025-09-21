@@ -1,0 +1,151 @@
+{
+  "info": {
+    "name": "Listify Backend API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "listify-mern-test"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Admin\",\n  \"email\": \"admin@example.com\",\n  \"password\": \"Admin@123\",\n  \"role\": \"admin\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/v1/auth/register", "host": ["{{base_url}}"], "path": ["api","v1","auth","register"] }
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"Admin@123\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/v1/auth/login", "host": ["{{base_url}}"], "path": ["api","v1","auth","login"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agents (Admin only)",
+      "item": [
+        {
+          "name": "Create Agent",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Agent 1\",\n  \"email\": \"agent1@example.com\",\n  \"phone\": \"+911234567890\",\n  \"password\": \"Agent@123\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/v1/agents", "host": ["{{base_url}}"], "path": ["api","v1","agents"] }
+          }
+        },
+        {
+          "name": "List Agents",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/v1/agents", "host": ["{{base_url}}"], "path": ["api","v1","agents"] }
+          }
+        },
+        {
+          "name": "Get Agent By ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/v1/agents/{{agentId}}", "host": ["{{base_url}}"], "path": ["api","v1","agents","{{agentId}}"] }
+          }
+        },
+        {
+          "name": "Update Agent",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+919999999999\",\n  \"active\": true\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/v1/agents/{{agentId}}", "host": ["{{base_url}}"], "path": ["api","v1","agents","{{agentId}}"] }
+          }
+        },
+        {
+          "name": "Delete Agent",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/v1/agents/{{agentId}}", "host": ["{{base_url}}"], "path": ["api","v1","agents","{{agentId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Uploads (Admin only)",
+      "item": [
+        {
+          "name": "Upload CSV/XLSX and Distribute",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": "sample.csv" }
+              ]
+            },
+            "url": { "raw": "{{base_url}}/api/v1/uploads", "host": ["{{base_url}}"], "path": ["api","v1","uploads"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lists",
+      "item": [
+        {
+          "name": "My Assignments (Agent)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/v1/lists/me?page=1&limit=10", "host": ["{{base_url}}"], "path": ["api","v1","lists","me"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "10" }] }
+          }
+        },
+        {
+          "name": "Assignments By Agent (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/v1/lists/agent/{{agentId}}", "host": ["{{base_url}}"], "path": ["api","v1","lists","agent","{{agentId}}"] }
+          }
+        },
+        {
+          "name": "Assignments By Upload (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/v1/lists/upload/{{uploadId}}", "host": ["{{base_url}}"], "path": ["api","v1","lists","upload","{{uploadId}}"] }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000" },
+    { "key": "token", "value": "" },
+    { "key": "agentId", "value": "" },
+    { "key": "uploadId", "value": "" }
+  ]
+}
